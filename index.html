@@ -45,7 +45,7 @@
   <div class="controls">
     <button class="btn active" id="btn-idle" onclick="playAnim('idle')">Покой</button>
     <button class="btn" id="btn-attack" onclick="playAnim('attack')">Удар</button>
-    <button class="btn" id="btn-fall" onclick="playAnim('fall')">Падение</button>
+    <button class="btn" id="btn-laugh" onclick="playAnim('laugh')">Смех</button>
     <button class="btn" id="btn-death" onclick="playAnim('death')">Смерть</button>
   </div>
 
@@ -54,7 +54,7 @@
     const ANIMS = {
       idle:   { src: './idle_sprite.png',   cols: 6, fps: 6, loop: true },
       attack: { src: './attack_sprite.png', cols: 6, fps: 8, loop: false, next: 'idle' },
-      fall:   { src: './fall_sprite.png',   cols: 6, fps: 7, loop: false },
+      laugh:  { src: './laugh_sprite.png',  cols: 6, fps: 7, loop: false, next: 'idle' },
       death:  { src: './death_sprite.png',  cols: 6, fps: 7, loop: false }
     };
 
@@ -112,7 +112,7 @@
               this.setAnim(cfg.next);
               return;
             } else {
-              // Останавливаемся на последнем кадре (для падения и смерти)
+              // Останавливаемся на последнем кадре (для смерти)
               this.frame = cfg.cols - 1;
               this.finished = true;
             }
