@@ -51,11 +51,11 @@
 
   <script>
     // Настройки для каждой отдельной полосы (6 кадров в ряд)
-    // Меняй scale ('ширина высота 1'), если нужно точнее подогнать размер
+    // scale: 'ширина высота 1'
     const ANIMS = {
       idle:   { src: './idle_sprite.png',   cols: 6, fps: 6, loop: true,  scale: '1 1 1' },
       attack: { src: './attack_sprite.png', cols: 6, fps: 8, loop: false, next: 'idle', scale: '1 1 1' },
-      laugh:  { src: './laugh_sprite.png',  cols: 6, fps: 7, loop: false, next: 'idle', scale: '0.82 0.82 1' },
+      laugh:  { src: './laugh_sprite.png',  cols: 6, fps: 7, loop: false, next: 'idle', scale: '0.65 0.72 1' },
       death:  { src: './death_sprite.png',  cols: 6, fps: 7, loop: false, scale: '1 1 1' }
     };
 
