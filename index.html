@@ -51,11 +51,12 @@
 
   <script>
     // Настройки для каждой отдельной полосы (6 кадров в ряд)
+    // Меняй scale ('ширина высота 1'), если нужно точнее подогнать размер
     const ANIMS = {
-      idle:   { src: './idle_sprite.png',   cols: 6, fps: 6, loop: true },
-      attack: { src: './attack_sprite.png', cols: 6, fps: 8, loop: false, next: 'idle' },
-      laugh:  { src: './laugh_sprite.png',  cols: 6, fps: 7, loop: false, next: 'idle' },
-      death:  { src: './death_sprite.png',  cols: 6, fps: 7, loop: false }
+      idle:   { src: './idle_sprite.png',   cols: 6, fps: 6, loop: true,  scale: '1 1 1' },
+      attack: { src: './attack_sprite.png', cols: 6, fps: 8, loop: false, next: 'idle', scale: '1 1 1' },
+      laugh:  { src: './laugh_sprite.png',  cols: 6, fps: 7, loop: false, next: 'idle', scale: '0.82 0.82 1' },
+      death:  { src: './death_sprite.png',  cols: 6, fps: 7, loop: false, scale: '1 1 1' }
     };
 
     AFRAME.registerComponent('fox-animator', {
@@ -86,8 +87,9 @@
         this.timer = 0;
         this.finished = false;
 
-        // Меняем картинку (текстуру) спрайт-листа
+        // Меняем картинку (текстуру) и индивидуальный масштаб спрайт-листа
         this.el.setAttribute('material', 'src', cfg.src);
+        this.el.setAttribute('scale', cfg.scale || '1 1 1');
 
         // Подсвечиваем активную кнопку
         document.querySelectorAll('.btn').forEach(b => b.classList.remove('active'));
@@ -146,6 +148,7 @@
         rotation="90 0 0"
         width="1.3"
         height="2.0"
+        scale="1 1 1"
         material="src: ./idle_sprite.png; transparent: true; alphaTest: 0.5; side: double;"
         fox-animator>
       </a-plane>
