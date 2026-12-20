@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>AR Лис — Тест Idle (6 кадров)</title>
+
+  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+
+  <style>
+    body { margin: 0; overflow: hidden; }
+  </style>
+</head>
+<body>
+
+  <script>
+    const SHEET_CONFIG = {
+      cols: 6, // 6 кадров в ряд
+      rows: 1, // 1 строка (только Idle)
+      fps: 6   // скорость (попробуй 4–8, чтобы подобрать плавность)
+    };
+
+    AFRAME.registerComponent('sprite-anim', {
+      init: function () {
+        this.frame = 0;
+        this.timer = 0;
+        this.texture = null;
+
+        this.el.addEventListener('materialtextureloaded', () => {
+          const mesh = this.el.getObject3D('mesh');
+          if (mesh && mesh.material && mesh.material.map) {
+            this.texture = mesh.material.map;
+            this.texture.repeat.set(1 / SHEET_CONFIG.cols, 1 / SHEET_CONFIG.rows);
+            this.texture.offset.set(0, 0);
+          }
+        });
+      },
+
+      tick: function (time, delta) {
+        if (!this.texture) return;
+        const frameDuration = 1000 / SHEET_CONFIG.fps;
+
+        this.timer += delta;
+        if (this.timer >= frameDuration) {
+          this.timer -= frameDuration;
+          this.frame = (this.frame + 1) % SHEET_CONFIG.cols;
+          this.texture.offset.x = this.frame / SHEET_CONFIG.cols;
+        }
+      }
+    });
+  </script>
+
+  <a-scene
+    mindar-image="imageTargetSrc: ./targets.mind;"
+    color-space="sRGB"
+    renderer="colorManagement: true;"
+    vr-mode-ui="enabled: false"
+    device-orientation-permission-ui="enabled: false">
+
+    <a-assets>
+      <img id="foxImg" src="./idle_sprite.png" crossorigin="anonymous" />
+    </a-assets>
+
+    <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
+
+    <a-entity mindar-image-target="targetIndex: 0">
+      <!-- Подстрой width/height, если лис вытянут или сплюснут -->
+      <a-plane
+        id="mascot"
+        src="#foxImg"
+        position="0 0.4 0.02"
+        rotation="90 0 0"
+        width="0.9"
+        height="0.9"
+        material="transparent: true; side: double;"
+        sprite-anim>
+      </a-plane>
+    </a-entity>
+  </a-scene>
+
+</body>
+</html>
